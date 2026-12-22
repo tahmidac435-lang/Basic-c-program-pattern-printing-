@@ -1,0 +1,114 @@
+#include <stdio.h>
+
+// Function Prototypes - Modular Design
+void printPyramid(int n);
+void printInvertedPyramid(int n);
+void printDiamond(int n);
+void printFloydsTriangle(int n);
+
+int main() {
+    int choice, n;
+
+    // DO-WHILE: Menu must execute at least once
+    // Use Case: Menu-driven system
+    do {
+        printf("\n========== PATTERN SUITE ==========\n");
+        printf("1. Pyramid Pattern (For + Nested)\n");
+        printf("2. Inverted Pyramid (While + Nested)\n");
+        printf("3. Diamond Pattern (For + Nested)\n");
+        printf("4. Floyd's Triangle (While + Nested)\n");
+        printf("0. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        if (choice >= 1 && choice <= 4) {
+            printf("Enter rows (1-10): ");
+            scanf("%d", &n);
+
+            // Input Validation
+            if (n < 1 || n > 10) {
+                printf("Invalid! Rows must be 1-10.\n");
+                continue;
+            }
+        }
+
+        switch (choice) {
+            case 1: printPyramid(n); break;
+            case 2: printInvertedPyramid(n); break;
+            case 3: printDiamond(n); break;
+            case 4: printFloydsTriangle(n); break;
+            case 0: printf("Exiting...\n"); break;
+            default: printf("Invalid choice! Try again.\n");
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
+
+// 1. PYRAMID - FOR LOOP + NESTED LOOP
+// Time Complexity: O(n^2), Space: O(1)
+void printPyramid(int n) {
+    for (int i = 1; i <= n; i++) {
+        // Spaces
+        for (int j = 1; j <= n - i; j++) {
+            printf(" ");
+        }
+        // Stars
+        for (int k = 1; k <= 2 * i - 1; k++) {
+            printf("*");
+        }
+        printf("\n");
+    }
+}
+
+// 2. INVERTED PYRAMID - WHILE LOOP + NESTED LOOP
+void printInvertedPyramid(int n) {
+    int i = n;
+    while (i >= 1) {
+        int j = 1;
+        while (j <= n - i) {
+            printf(" ");
+            j++;
+        }
+        int k = 1;
+        while (k <= 2 * i - 1) {
+            printf("*");
+            k++;
+        }
+        printf("\n");
+        i--;
+    }
+}
+
+// 3. DIAMOND - FOR LOOP + NESTED LOOP (Two Phases)
+void printDiamond(int n) {
+    // Upper Half
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n - i; j++) printf(" ");
+        for (int k = 1; k <= 2 * i - 1; k++) printf("*");
+        printf("\n");
+    }
+    // Lower Half
+    for (int i = n - 1; i >= 1; i--) {
+        for (int j = 1; j <= n - i; j++) printf(" ");
+        for (int k = 1; k <= 2 * i - 1; k++) printf("*");
+        printf("\n");
+    }
+}
+
+// 4. FLOYD'S TRIANGLE - WHILE LOOP + NESTED LOOP
+void printFloydsTriangle(int n) {
+    int num = 1;
+    int i = 1;
+    while (i <= n) {
+        int j = 1;
+        while (j <= i) {
+            printf("%d ", num);
+            num++;
+            j++;
+        }
+        printf("\n");
+        i++;
+    }
+}
